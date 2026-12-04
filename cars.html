@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeyad - Graphic Designer</title>
+<meta name="description" content="Zeyad is a graphic designer specializing in social media design.">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Krona+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js"></script>
+</head>
+<body data-page="cars">
+<header class="site-header" id="site-header"></header>
+<main>
+<div class="wrap page-head">
+  <h1 data-i18n="n_cars" data-split></h1>
+  <p data-i18n="i_cars" data-reveal></p>
+</div>
+<div class="wrap">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="grid" id="grid"></div>
+  <p class="none" id="none" hidden data-i18n="none"></p>
+  <div class="more-wrap"><button class="btn" id="more" type="button" hidden data-i18n="more"></button></div>
+</div>
+<dialog id="lb" dir="ltr"><img alt=""><button class="lb-b lb-x" data-d="0" aria-label="Close">&#10005;</button><button class="lb-b lb-p" data-d="-1" aria-label="Previous">&lsaquo;</button><button class="lb-b lb-n" data-d="1" aria-label="Next">&rsaquo;</button></dialog>
+<script>
+// Images are found automatically: name them (1).jpg, (2).jpg, ... the highest number shows first.
+window.GALLERY={tabs:[{key:"cars",folder:"cars"}]};
+</script>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>
