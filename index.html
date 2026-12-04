@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeyad - Graphic Designer</title>
+<meta name="description" content="Zeyad is a graphic designer specializing in social media design.">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Krona+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js"></script>
+</head>
+<body data-page="home">
+<header class="site-header" id="site-header"></header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 data-i18n="h_hero" data-split></h1>
+      <p data-i18n="p_hero"></p>
+      <div class="rot"><span data-i18n="i_design"></span> <b id="rot"></b></div>
+      <div class="actions"><a class="btn" href="educational.html" data-i18n="b_view"></a><a class="link" href="contact.html" data-i18n="b_contact"></a></div>
+    </div>
+    <img src="images/logo.png" alt="Zeyad logo">
+  </div>
+</section>
+<div class="wave" style="--wt:var(--bg);--wc:var(--bg2)"></div>
+<section class="featured alt">
+  <div class="wrap">
+    <h2 data-i18n="h_feat" data-split></h2>
+    <p class="muted" data-i18n="p_feat" data-reveal></p>
+  </div>
+  <div class="marquee"></div>
+  <div class="marquee"></div>
+</section>
+<script>
+// Strip 1 moves left, strip 2 moves right. Put 10 images in each folder named 1.jpg ... 10.jpg (any size).
+window.STRIPS=[{folder:"strip1",count:10,dir:"left"},{folder:"strip2",count:10,dir:"right"}];
+</script>
+<div class="wave r" style="--wt:var(--bg2);--wc:var(--bg)"></div>
+<section>
+  <div class="wrap">
+    <h2 data-i18n="h_work" data-split></h2>
+    <p class="muted" data-i18n="p_work" data-reveal></p>
+    <div class="cats">
+      <a class="cat" href="educational.html" data-reveal style="--i:0"><h3 data-i18n="n_educational"></h3><p data-i18n="c_edu"></p></a>
+      <a class="cat" href="sports.html" data-reveal style="--i:1"><h3 data-i18n="n_sports"></h3><p data-i18n="c_sports"></p></a>
+      <a class="cat" href="thumbnails.html" data-reveal style="--i:2"><h3 data-i18n="n_thumbnails"></h3><p data-i18n="c_thumbs"></p></a>
+      <a class="cat" href="posters.html" data-reveal style="--i:3"><h3 data-i18n="n_posters"></h3><p data-i18n="c_posters"></p></a>
+    </div>
+  </div>
+</section>
+<div class="wave" style="--wt:var(--bg);--wc:var(--bg2)"></div>
+<section class="alt">
+  <div class="wrap two">
+    <div>
+      <h2 data-i18n="h_about" data-split></h2>
+      <p class="muted" style="margin-top:14px" data-i18n="p_about" data-reveal></p>
+    </div>
+    <div>
+      <h2 data-i18n="h_what" data-split></h2>
+      <ul class="list"><li data-i18n="l1" data-reveal style="--i:0"></li><li data-i18n="l3" data-reveal style="--i:1"></li><li data-i18n="l4" data-reveal style="--i:2"></li></ul>
+    </div>
+  </div>
+</section>
+<div class="wave r" style="--wt:var(--bg2);--wc:var(--bg)"></div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>
