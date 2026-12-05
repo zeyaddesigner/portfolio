@@ -66,6 +66,7 @@ var CLIENTS={
  sports:[
   {f:'Abdelrahman Supplements',en:'Abdelrahman Supplements',ar:'عبد الرحمن سابلمنت'},
   {f:'Eagle Supplements',en:'Eagle Supplements',ar:'إيجيل سابلمنت'},
+  {f:'El Captin Supplements',en:'El Captin Supplements',ar:'الكابتن سابلمنت'},
   
 
  ],
