@@ -64,7 +64,8 @@ var lang=document.documentElement.lang==='ar'?'ar':'en',page;
 // Put the client logo in the folder as logo.png (or jpg / webp) and the designs as (1).jpg, (2).jpg ... (highest number = newest).
 var CLIENTS={
  sports:[
-  
+  {f:'Abdelrahman Supplements',en:'Abdelrahman Supplements',ar:'عبد الرحمن سابلمنت'},
+  {f:'Eagle Supplements',en:'Eagle Supplements',ar:'إيجيل سابلمنت'},
   
 
  ],
