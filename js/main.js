@@ -66,12 +66,11 @@ var CLIENTS={
  sports:[
   {f:'Abdelrahman Supplements',en:'Abdelrahman Supplements',ar:'عبد الرحمن سابلمنت'},
   {f:'Eagle Supplements',en:'Eagle Supplements',ar:'إيجيل سابلمنت'},
-  {f:'El Captin Supplements',en:'El Captin Supplements',ar:'الكابتن سابلمنت'}
   
 
  ],
  cars:[
-  {f:'Hummer Auto Protection',en:'Hummer Auto Protection',ar:'هامر بروتيكشن'}
+  {f:'client1',en:'Client 1',ar:'العميل 1'},
   
  ],
  others:[
@@ -82,21 +81,24 @@ function CF(k){return CLIENTS[k]?CLIENTS[k].map(function(c){return k+'/'+c.f}):0
 var DX=['jpg','png','jpeg','webp'],DU=['JPG','PNG','JPEG','WEBP'],DC={},EX='';
 var FILE=location.protocol==='file:',LOCAL=FILE||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
 // does a file exist? HEAD request = tiny, it does not download the image (file:// falls back to an Image probe)
-function has(u){
-  if(FILE||!window.fetch)return new Promise(function(r){var i=new Image();i.onload=function(){r(1)};i.onerror=function(){r(0)};i.src=u});
+var HB=FILE||!window.fetch;
+function has(u,im){
+  if(im||HB)return new Promise(function(r){var i=new Image();i.onload=function(){r(1)};i.onerror=function(){r(0)};i.src=u});
   return fetch(u,{method:'HEAD'}).then(function(r){return r.ok},function(){return false})}
-function many(f,n,xs){return Promise.all(xs.map(function(x){return has(src(f,'('+n+').'+x)).then(function(ok){return ok?x:0})})).then(function(r){var x=r.filter(Boolean)[0];return x?(EX=x,{n:n,name:'('+n+').'+x}):null})}
-function probe(f,n,xs){var e=EX&&xs.indexOf(EX)>-1?EX:0;
-  if(!e)return many(f,n,xs);
-  return many(f,n,[e]).then(function(h){return h||many(f,n,xs.filter(function(x){return x!==e}))})}
+function many(f,n,xs,im){return Promise.all(xs.map(function(x){return has(src(f,'('+n+').'+x),im).then(function(ok){return ok?x:0})})).then(function(r){var x=r.filter(Boolean)[0];return x?(EX=x,{n:n,name:'('+n+').'+x}):null})}
+function probe(f,n,xs,im){var e=EX&&xs.indexOf(EX)>-1?EX:0;
+  if(!e)return many(f,n,xs,im);
+  return many(f,n,[e],im).then(function(h){return h||many(f,n,xs.filter(function(x){return x!==e}),im)})}
 // scan(folder): looks for (1).jpg, (2).jpg ... ; stops after a whole batch of misses
 function scan(f){return new Promise(function(res){
-  var out=[],n=1,B=4,xs=DX,again=0;
+  var out=[],n=1,B=4,xs=DX.concat(DU),again=1,fb=0;
   function done(){out.sort(function(a,b){return b.n-a.n});res(out.map(function(x){return x.name}))}
-  (function round(){var jobs=[];for(var k=0;k<B;k++)jobs.push(probe(f,n+k,xs));
+  (function round(){var jobs=[];for(var k=0;k<B;k++)jobs.push(probe(f,n+k,xs,fb));
     Promise.all(jobs).then(function(r){r=r.filter(Boolean);
-      if(r.length){out=out.concat(r);n+=B;B=Math.min(B*2,8);return round()}
+      if(r.length){if(fb)HB=true;out=out.concat(r);n+=B;B=Math.min(B*2,8);return round()}
       if(!out.length&&!again){again=1;xs=DX.concat(DU);B=2;return round()}
+      // nothing found with the light HEAD check: try once with normal image loading (some hosts reject HEAD)
+      if(!out.length&&!fb&&!HB){fb=1;n=1;B=4;xs=DX.concat(DU,['gif','avif','jfif']);return round()}
       done()})})()})}
 // find(folder) -> Promise of file names, newest (highest number) first. On the live site the list is kept 10 minutes
 function find(f){return DC[f]||(DC[f]=new Promise(function(res){
