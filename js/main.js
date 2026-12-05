@@ -71,7 +71,7 @@ var CLIENTS={
 
  ],
  cars:[
-  {f:'client1',en:'Client 1',ar:'العميل 1'},
+  {f:'Hummer Auto Protection',en:'Hummer Auto Protection',ar:'هامر بروتيكشن'},
   
  ],
  others:[
