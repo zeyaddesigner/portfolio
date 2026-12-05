@@ -26,7 +26,7 @@ i_sports:"Match days, player highlights, and campaign designs for clubs, gyms, a
 i_thumbnails:"Video thumbnails designed to be clear, bold, and clickable at any size.",
 i_posters:"Posters for football, cars, and creative ideas.",
 i_cars:"Social media designs for car brands, showrooms, and automotive services.",i_others:"Social media designs for other fields.",
-t_educational:"Educational",t_sports:"Sports",t_cars:"Cars",t_thumbnails:"Thumbnails",t_others:"Other Fields",t_football:"Football",t_car:"Cars",t_other:"Other",more:"Load more",show_more:"Show more",none:"Images are coming soon.",
+t_educational:"Educational",t_sports:"Sports",t_cars:"Cars",t_thumbnails:"Thumbnails",t_others:"Other Fields",t_football:"Football",t_car:"Cars",t_other:"Other",more:"Load more",show_more:"Show more",show_less:"Show less",none:"Images are coming soon.",
 p_contact:"Tell me about your project and I'll reply as soon as I can.",f_name:"Your name",f_msg:"Your message",f_send:"Send on WhatsApp",h_find:"Follow and reach me",
 wa_cta:"Contact us on WhatsApp",rights:"\u00a9 {y} Zeyad. All rights reserved.",foot_tag:"Social media graphic design"},
 ar:{
@@ -46,7 +46,7 @@ i_sports:"تصاميم ماتش داي وأبرز اللاعبين وحملات 
 i_thumbnails:"صور مصغرة للفيديوهات واضحة وجريئة وتجذب الضغط بأي مقاس.",
 i_posters:"بوسترات لكرة القدم والسيارات وأفكار إبداعية.",
 i_cars:"تصاميم سوشيال ميديا لعلامات السيارات والمعارض والخدمات المرتبطة بها.",i_others:"تصاميم سوشيال ميديا لمجالات أخرى.",
-t_educational:"المجال التعليمي",t_sports:"المجال الرياضي",t_cars:"مجال السيارات",t_thumbnails:"صور مصغرة",t_others:"مجالات أخرى",t_football:"كرة القدم",t_car:"السيارات",t_other:"أخرى",more:"عرض المزيد",show_more:"شوف أكتر",none:"الصور قريبًا.",
+t_educational:"المجال التعليمي",t_sports:"المجال الرياضي",t_cars:"مجال السيارات",t_thumbnails:"صور مصغرة",t_others:"مجالات أخرى",t_football:"كرة القدم",t_car:"السيارات",t_other:"أخرى",more:"عرض المزيد",show_more:"شوف أكتر",show_less:"إخفاء",none:"الصور قريبًا.",
 p_contact:"أخبرني عن مشروعك وسأرد عليك في أقرب وقت.",f_name:"اسمك",f_msg:"رسالتك",f_send:"إرسال عبر واتساب",h_find:"تابعني وتواصل معي",
 wa_cta:"للتواصل معنا",rights:"\u00a9 {y} زياد. جميع الحقوق محفوظة.",foot_tag:"تصميم جرافيك للسوشيال ميديا"}};
 var ROT={en:["Social media designs","Posters","Thumbnails"],ar:["تصميمات سوشيال ميديا","بوسترات","صور مصغرة"]};
@@ -60,15 +60,49 @@ wa:SV+'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 
 var lang=document.documentElement.lang==='ar'?'ar':'en',page;
 // No build step: the site looks for images named (1).jpg, (2).jpg, (3).jpg ... in each folder.
 // Highest number = newest = shown first. Extensions tried: jpg png jpeg webp (any case).
-var DX=['jpg','png','jpeg','webp','JPG','PNG','JPEG','WEBP'],DC={},EX={};
-function probe(f,n){return new Promise(function(res){
-  var ex=(EX[f]?[EX[f]]:[]).concat(DX.filter(function(x){return x!==EX[f]})),i=0;
-  (function next(){if(i>=ex.length)return res(null);var e=ex[i++],im=new Image();im.onload=function(){EX[f]=e;res({n:n,name:'('+n+').'+e})};im.onerror=next;im.src=src(f,'('+n+').'+e)})()})}
-// find(folder) -> Promise of file names, newest (highest number) first. Checks 8 numbers at a time; stops after 8 misses in a row.
+// CLIENTS: the 5 sections inside Sports / Cars / Other Fields. f = folder name inside images/<field>/ ; en / ar = name shown under the circle.
+// Put the client logo in the folder as logo.png (or jpg / webp) and the designs as (1).jpg, (2).jpg ... (highest number = newest).
+var CLIENTS={
+ sports:[
+  {f:'Abdelrahman Supplements',en:'Abdelrahman Supplements',ar:'عبد الرحمن سابلمنت'},
+  {f:'Eagle Supplements',en:'Eagle Supplements',ar:'إيجيل سابلمنت'},
+  
+
+ ],
+ cars:[
+  {f:'client1',en:'Client 1',ar:'العميل 1'},
+  
+ ],
+ others:[
+  
+ ]
+};
+function CF(k){return CLIENTS[k]?CLIENTS[k].map(function(c){return k+'/'+c.f}):0}
+var DX=['jpg','png','jpeg','webp'],DU=['JPG','PNG','JPEG','WEBP'],DC={},EX='';
+var FILE=location.protocol==='file:',LOCAL=FILE||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
+// does a file exist? HEAD request = tiny, it does not download the image (file:// falls back to an Image probe)
+function has(u){
+  if(FILE||!window.fetch)return new Promise(function(r){var i=new Image();i.onload=function(){r(1)};i.onerror=function(){r(0)};i.src=u});
+  return fetch(u,{method:'HEAD'}).then(function(r){return r.ok},function(){return false})}
+function many(f,n,xs){return Promise.all(xs.map(function(x){return has(src(f,'('+n+').'+x)).then(function(ok){return ok?x:0})})).then(function(r){var x=r.filter(Boolean)[0];return x?(EX=x,{n:n,name:'('+n+').'+x}):null})}
+function probe(f,n,xs){var e=EX&&xs.indexOf(EX)>-1?EX:0;
+  if(!e)return many(f,n,xs);
+  return many(f,n,[e]).then(function(h){return h||many(f,n,xs.filter(function(x){return x!==e}))})}
+// scan(folder): looks for (1).jpg, (2).jpg ... ; stops after a whole batch of misses
+function scan(f){return new Promise(function(res){
+  var out=[],n=1,B=4,xs=DX,again=0;
+  function done(){out.sort(function(a,b){return b.n-a.n});res(out.map(function(x){return x.name}))}
+  (function round(){var jobs=[];for(var k=0;k<B;k++)jobs.push(probe(f,n+k,xs));
+    Promise.all(jobs).then(function(r){r=r.filter(Boolean);
+      if(r.length){out=out.concat(r);n+=B;B=Math.min(B*2,8);return round()}
+      if(!out.length&&!again){again=1;xs=DX.concat(DU);B=2;return round()}
+      done()})})()})}
+// find(folder) -> Promise of file names, newest (highest number) first. On the live site the list is kept 10 minutes
 function find(f){return DC[f]||(DC[f]=new Promise(function(res){
-  var out=[],n=1,B=8;
-  (function round(){var jobs=[];for(var k=0;k<B;k++)jobs.push(probe(f,n+k));
-    Promise.all(jobs).then(function(r){r=r.filter(Boolean);if(!r.length){out.sort(function(a,b){return b.n-a.n});return res(out.map(function(x){return x.name}))}out=out.concat(r);n+=B;round()})})()}))}
+  var k='imgs:'+f,c=null;
+  if(!LOCAL)try{c=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+  if(c&&c.t>Date.now()-6e5&&c.l&&c.l.length)return res(c.l);
+  scan(f).then(function(L){if(!LOCAL&&L.length)try{localStorage.setItem(k,JSON.stringify({t:Date.now(),l:L}))}catch(e){}res(L)})}))}
 // recent(folders) -> Promise of "folder/name" paths: newest first (folders with sub-folders are mixed one by one)
 function recent(fs){return Promise.all(fs.map(function(f){return find(f).then(function(L){return L.map(function(x){return f+'/'+x})})})).then(function(all){
   var out=[],i=0,more=true;while(more){more=false;all.forEach(function(L){if(L[i]){out.push(L[i]);more=true}});i++}return out})}
@@ -108,38 +142,43 @@ document.addEventListener('DOMContentLoaded',function(){
   if(S)document.querySelectorAll('.marquee').forEach(function(mq,n){
     var s=S[n];mq.hidden=true;if(!s)return;
     find(s.folder).then(function(L){if(!L.length)return;mq.hidden=false;
-    var tr=document.createElement('div'),cp=L.length<4?8:4;tr.className='track'+(s.dir==='right'?' rev':'');tr.style.animationDuration=(n?70:55)+'s';
+    var tr=document.createElement('div'),cp=2*Math.max(1,Math.ceil(innerWidth/(L.length*150)));tr.className='track'+(s.dir==='right'?' rev':'');tr.style.animationDuration=(n?70:55)+'s';
     for(var c=0;c<cp;c++)L.forEach(function(f){
       var d=document.createElement('div'),im=new Image();d.className='m-item';if(c)d.setAttribute('aria-hidden','true');
       im.alt=c?'':nm(f);im.onerror=function(){d.remove();if(!tr.children.length)mq.hidden=true};
       im.src=src(s.folder,f);d.appendChild(im);tr.appendChild(d)});
     mq.appendChild(tr)})});
 
-  // galleries (supports 100+ images, loaded 24 at a time)
-  var G=window.GALLERY;
-  if(G){
-    var grid=$('grid'),more=$('more'),tabs=$('tabs'),none=$('none'),lb=$('lb'),lbI=lb.querySelector('img'),B=24,cur,list,shown,gen=0,okAll,ci=0;
-    function show(i){var t=grid.querySelectorAll('.tile img');if(!t.length)return;ci=(i+t.length)%t.length;lbI.src=t[ci].src}
+  // lightbox + gallery (supports 100+ images, loaded 24 at a time)
+  function lbInit(){
+    var lb=$('lb'),lbI=lb.querySelector('img'),ci=0,gr=null,sx0=0;
+    function show(i){var t=gr.querySelectorAll('.tile img');if(!t.length)return;ci=(i+t.length)%t.length;lbI.src=t[ci].src}
     lb.querySelectorAll('.lb-b').forEach(function(b){b.onclick=function(){var d=+b.dataset.d;d?show(ci+d):lb.close()}});
     lb.onclick=function(e){if(e.target===lb)lb.close()};
     lb.onkeydown=function(e){if(e.key==='ArrowRight')show(ci+1);if(e.key==='ArrowLeft')show(ci-1)};
-    var sx0=0;lb.ontouchstart=function(e){sx0=e.changedTouches[0].clientX};lb.ontouchend=function(e){var d=e.changedTouches[0].clientX-sx0;if(Math.abs(d)>50)show(ci+(d<0?1:-1))};
+    lb.ontouchstart=function(e){sx0=e.changedTouches[0].clientX};lb.ontouchend=function(e){var d=e.changedTouches[0].clientX-sx0;if(Math.abs(d)>50)show(ci+(d<0?1:-1))};
+    return function(grid,b){gr=grid;show(Array.prototype.indexOf.call(grid.querySelectorAll('.tile'),b));lb.showModal()}}
+  function mkGal(grid,more,none,openLb){
+    var B=24,folder,list,shown,gen=0,okAll;
     function batch(){
       var g=gen,end=Math.min(shown+B,list.length),bt={n:end-shown,done:0,ok:0};more.hidden=true;
       function fin(){if(g!==gen)return;bt.done++;if(bt.done<bt.n)return;okAll+=bt.ok;
         if(!okAll)none.hidden=false;more.hidden=!(shown<list.length)}
       for(var i=shown;i<end;i++)(function(i){
         var f=list[i],b=document.createElement('button'),im=new Image();b.className='tile';b.type='button';b.style.setProperty('--r','.75');b.style.setProperty('--i',i%B);
-        im.loading='lazy';im.alt=nm(f);
+        im.loading='lazy';im.decoding='async';im.alt=nm(f);
         im.onload=function(){b.style.setProperty('--r',(im.naturalWidth/im.naturalHeight).toFixed(4));bt.ok++;fin()};
         im.onerror=function(){b.remove();fin()};
-        b.onclick=function(){show(Array.prototype.indexOf.call(grid.querySelectorAll('.tile'),b));lb.showModal()};
-        im.src=src(cur.folder,f);b.appendChild(im);grid.appendChild(b)})(i);
+        b.onclick=function(){openLb(grid,b)};
+        im.src=src(folder,f);b.appendChild(im);grid.appendChild(b)})(i);
       shown=end}
-    function open(t){gen++;var g=gen;cur=t;list=[];shown=0;okAll=0;grid.innerHTML='';none.hidden=true;more.hidden=true;
-      tabs.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.k===t.key)});
-      find(t.folder).then(function(L){if(g!==gen)return;list=L;if(!list.length){none.hidden=false;return}batch()})}
     more.onclick=batch;
+    return function(fo){gen++;var g=gen;folder=fo;list=[];shown=0;okAll=0;grid.innerHTML='';none.hidden=true;more.hidden=true;
+      find(fo).then(function(L){if(g!==gen)return;list=L;if(!list.length){none.hidden=false;return}batch()})}}
+  var G=window.GALLERY;
+  if(G){
+    var grid=$('grid'),tabs=$('tabs'),cur,load=mkGal(grid,$('more'),$('none'),lbInit());
+    function open(t){cur=t;tabs.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.k===t.key)});load(t.folder)}
     tabs.hidden=G.tabs.length<2;
     G.tabs.forEach(function(t){var b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.dataset.k=t.key;b.dataset.i18n='t_'+t.key;b.onclick=function(){open(t);if(G.tabs.length>1)history.replaceState(null,'','#'+t.key)};tabs.appendChild(b)});
     function byHash(){var h=location.hash.slice(1);return G.tabs.filter(function(t){return t.key===h})[0]}
@@ -147,13 +186,38 @@ document.addEventListener('DOMContentLoaded',function(){
     addEventListener('hashchange',function(){var t=byHash();if(t&&t!==cur){open(t);applyLang()}});
   }
 
+  // Sports / Cars / Other Fields: one horizontal section per client (circle logo + newest designs fading out + Show more)
+  var CE=$('clients');
+  if(CE&&CLIENTS[page]){
+    var openLb=lbInit();
+    CLIENTS[page].forEach(function(c,i){
+      var fo=page+'/'+c.f,d=document.createElement('article');d.className='cl';d.setAttribute('data-reveal','');d.style.setProperty('--i',i%2);
+      d.innerHTML='<div class="cl-id"><span class="cl-logo" data-l="'+c.en.charAt(0)+'"><img alt="" decoding="async"></span><b class="cl-name" data-en="'+c.en+'" data-ar="'+c.ar+'"></b></div><div class="cl-row"></div><button class="btn cl-more" type="button" aria-expanded="false" data-i18n="show_more"></button><div class="cl-full" hidden><div class="grid"></div><p class="none" hidden data-i18n="none"></p><div class="more-wrap"><button class="btn" type="button" hidden data-i18n="more"></button></div></div>';
+      var lg=d.querySelector('.cl-logo'),li=lg.firstChild,LX=['png','jpg','webp','jpeg','svg'],k=0,row=d.querySelector('.cl-row'),btn=d.querySelector('.cl-more'),full=d.querySelector('.cl-full'),op=0,gl;
+      li.onerror=function(){k++;if(k<LX.length)li.src=src(fo,'logo.'+LX[k]);else{li.remove();lg.classList.add('ph')}};
+      li.src=src(fo,'logo.'+LX[0]);
+      function toggle(){op=!op;d.classList.toggle('open',!!op);full.hidden=!op;btn.setAttribute('aria-expanded',!!op);btn.dataset.i18n=op?'show_less':'show_more';btn.textContent=T[lang][btn.dataset.i18n];
+        if(op&&!gl){gl=mkGal(full.querySelector('.grid'),full.querySelector('.more-wrap .btn'),full.querySelector('.none'),openLb);gl(fo)}
+        if(!op)d.scrollIntoView({block:'nearest',behavior:'smooth'})}
+      btn.onclick=toggle;
+      find(fo).then(function(L){
+        if(!L.length){btn.hidden=true;row.innerHTML='<p class="none" data-i18n="none"></p>';applyLang();return}
+        L.slice(0,6).forEach(function(f,j){
+          var t=document.createElement('button'),im=new Image();t.className='cl-t';t.type='button';t.style.setProperty('--r','.75');t.style.setProperty('--i',j);
+          im.alt=nm(f);im.decoding='async';
+          im.onload=function(){t.style.setProperty('--r',(im.naturalWidth/im.naturalHeight).toFixed(4));t.classList.add('on')};
+          im.onerror=function(){t.remove()};
+          t.onclick=function(){if(!op)toggle()};
+          im.src=src(fo,f);t.appendChild(im);row.appendChild(t)})});
+      CE.appendChild(d)})}
+
   // social media page: 4 boxes (one per field), cover = newest image of that field
   var SO=window.SOCIAL,sg=$('social-grid');
   if(SO&&sg)SO.forEach(function(c,i){
     var a=document.createElement('a');
     a.className='sg-box';a.href=c.href;a.setAttribute('data-reveal','');a.style.setProperty('--i',i);
     a.innerHTML='<span class="sg-img"></span><span class="sg-t"><b data-i18n="n_'+c.key+'"></b><small>0</small></span>';
-    recent(c.folders||[c.key]).then(function(L){a.querySelector('small').textContent=L.length;
+    recent(c.folders||CF(c.key)||[c.key]).then(function(L){a.querySelector('small').textContent=L.length;
       if(L.length){var im=new Image();im.alt='';im.onload=function(){a.firstChild.appendChild(im)};im.src='images/'+L[0].split('/').map(encodeURIComponent).join('/')}});
     sg.appendChild(a)});
 
@@ -166,7 +230,7 @@ document.addEventListener('DOMContentLoaded',function(){
       a.innerHTML='<div class="pv-head"><h3 data-i18n="n_'+c.key+'"></h3><a class="btn" href="'+c.href+'" data-i18n="show_more"></a></div><div class="pv-row"></div><p class="none" data-i18n="none" hidden></p>';
       var row=a.querySelector('.pv-row'),none=a.querySelector('.none');
       pv.appendChild(a);
-      recent(c.folders||[c.key]).then(function(L){
+      recent(c.folders||CF(c.key)||[c.key]).then(function(L){
         L=L.slice(0,4);var left=L.length;if(!left)none.hidden=false;
         L.forEach(function(f){
           var t=document.createElement('a'),im=new Image();t.className='pv-t';t.href=c.href;t.style.setProperty('--r','.75');im.alt=nm(f.split('/').pop());
@@ -184,14 +248,22 @@ document.addEventListener('DOMContentLoaded',function(){
   function applyLang(){
     var d=T[lang],r=document.documentElement;r.lang=lang;r.dir=lang==='ar'?'rtl':'ltr';
     document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=(d[e.dataset.i18n]||'').replace('{y}',new Date().getFullYear())});
+    document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset[lang]});
     document.querySelectorAll('[data-split]').forEach(split);
     document.querySelectorAll('[data-wa]').forEach(function(a){a.href=waLink()});
     document.title=d['n_'+page]+' | '+d.brand;document.querySelector('.bar img').alt=d.brand;
     if(rot)rot.textContent=ROT[lang][ri];
     labels()}
   applyLang();
-  // wave dividers slide a little as you scroll
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var tk=0;addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){document.documentElement.style.setProperty('--sx',(scrollY*.35).toFixed(1));tk=0})},{passive:true})}
+  // wave dividers slide a little as you scroll (only the waves on screen are updated)
+  var wv=document.querySelectorAll('.wave'),wvis=[];
+  if(wv.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var wo=new IntersectionObserver(function(es){es.forEach(function(e){var i=wvis.indexOf(e.target);if(e.isIntersecting){e.target.style.setProperty('--sx',(scrollY*.35).toFixed(1));if(i<0)wvis.push(e.target)}else if(i>-1)wvis.splice(i,1)})},{rootMargin:'100px'});
+    wv.forEach(function(w){wo.observe(w)});
+    var tk=0;addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){var v=(scrollY*.35).toFixed(1);wvis.forEach(function(w){w.style.setProperty('--sx',v)});tk=0})},{passive:true})}
+  // infinite animations pause while they are off screen
+  var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('ps',!e.isIntersecting)})});
+  document.querySelectorAll('.marquee,.wa-btn,.hero img,.hero .btn').forEach(function(e){po.observe(e)});
 
   // reveal on scroll
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
