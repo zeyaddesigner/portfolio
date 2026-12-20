@@ -49,8 +49,12 @@ i_cars:"تصاميم سوشيال ميديا لعلامات السيارات و�
 t_educational:"المجال التعليمي",t_sports:"المجال الرياضي",t_cars:"مجال السيارات",t_thumbnails:"صور مصغرة",t_others:"مجالات أخرى",t_football:"كرة القدم",t_car:"السيارات",t_other:"أخرى",more:"عرض المزيد",show_more:"شوف أكتر",show_less:"إخفاء",none:"الصور قريبًا.",
 p_contact:"أخبرني عن مشروعك وسأرد عليك في أقرب وقت.",f_name:"اسمك",f_msg:"رسالتك",f_send:"إرسال عبر واتساب",h_find:"تابعني وتواصل معي",
 wa_cta:"للتواصل معنا",rights:"\u00a9 {y} زياد. جميع الحقوق محفوظة.",foot_tag:"تصميم جرافيك للسوشيال ميديا"}};
+Object.assign(T.en,{ab_h:"Experience that speaks",ab_p:"I'm Zeyad, a social media graphic designer. In {yrs} years I worked with around {cl} clients and made over {ds} designs across many different fields.",ab_yrs:"Years of experience",ab_cl:"Clients",ab_ds:"Designs",ab_cta:"Book a design",bk_h:"Book your design",bk_p:"Tell me about your idea, the field and what you need. I'll reply on WhatsApp and we start.",bk_msg:"Design details",bk_s1:"Fast replies",bk_s2:"Clear process",bk_s3:"Ready to publish",avail:"Available for new projects",st_designs:"Designs",st_clients:"Clients",st_cats:"Categories",top:"Back to top",f_contact:"WhatsApp number or email",f_who:"Who are you?",who1:"Teacher / platform",who2:"Designer",who3:"Company / brand",who4:"Other",f_service:"Service needed"});
+Object.assign(T.ar,{ab_h:"خبرة بتتكلم",ab_p:"أنا زياد، مصمم جرافيك متخصص في السوشيال ميديا. في {yrs} سنين اشتغلت مع حوالي {cl} عميل وعملت أكتر من {ds} تصميم في مجالات مختلفة.",ab_yrs:"سنين خبرة",ab_cl:"عميل",ab_ds:"تصميم",ab_cta:"احجز تصميم",bk_h:"احجز تصميمك",bk_p:"قولي على فكرتك والمجال واللي محتاجه، وهرد عليك على واتساب ونبدأ.",bk_msg:"تفاصيل التصميم",bk_s1:"رد سريع",bk_s2:"خطوات واضحة",bk_s3:"جاهز للنشر",avail:"متاح لمشاريع جديدة",st_designs:"تصميم",st_clients:"عميل",st_cats:"قسم",top:"للأعلى",f_contact:"رقم الواتساب أو الإيميل",f_who:"أنت مين؟",who1:"مدرس / منصة",who2:"مصمم",who3:"شركة / براند",who4:"أخرى",f_service:"الخدمة المطلوبة"});
 var ROT={en:["Social media designs","Posters","Thumbnails"],ar:["تصميمات سوشيال ميديا","بوسترات","صور مصغرة"]};
 var WAT={en:"Hello Zeyad, I'd like to talk about a design project.",ar:"مرحبًا زياد، أودّ التحدث معك بخصوص مشروع تصميم."};
+// ABOUT: the numbers shown in the About section on the home page (edit them here; the texts use them too)
+var ABOUT={years:3,clients:55,designs:600};
 var NUM="201151873788",FB="https://www.facebook.com/zeyadmohamed17",IG="https://www.instagram.com/zeyaddesigner01/";
 var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
 var IC={
@@ -66,18 +70,16 @@ var CLIENTS={
  sports:[
   {f:'Abdelrahman Supplements',en:'Abdelrahman Supplements',ar:'عبد الرحمن سابلمنت'},
   {f:'Eagle Supplements',en:'Eagle Supplements',ar:'إيجيل سابلمنت'},
-  {f:'El Captin Supplements',en:'El Captin Supplements',ar:'الكابتن سابلمنت'},
   
 
  ],
  cars:[
-  {f:'Hummer Auto Protection',en:'Hummer Auto Protection',ar:'هامر بروتيكشن'},
+  {f:'client1',en:'Client 1',ar:'العميل 1'},
   
  ],
  others:[
-   {f:'Zaxel Aluminum',en:'Zaxel Aluminum',ar:'زاكسيل الومنيوم'},
-  
- ]
+   {f:'client1',en:'Client 1',ar:'العميل 1'}
+  ]
 };
 function CF(k){return CLIENTS[k]?CLIENTS[k].map(function(c){return k+'/'+c.f}):0}
 // ===== settings =====
@@ -98,7 +100,7 @@ function probe(f,n,xs,im){var e=EX&&xs.indexOf(EX)>-1?EX:0;
   return many(f,n,[e],im).then(function(h){return h||many(f,n,xs.filter(function(x){return x!==e}),im)})}
 // scan(folder): looks for (1).jpg, (2).jpg ... ; stops after a whole batch of misses
 function scan(f){return new Promise(function(res){
-  var out=[],n=1,B=4,xs=DX.concat(DU),again=1,fb=0;
+  var out=[],n=0,B=4,xs=DX.concat(DU),again=1,fb=0;
   function done(){out.sort(function(a,b){return b.n-a.n});res(out.map(function(x){return x.name}))}
   (function round(){var jobs=[];for(var k=0;k<B;k++)jobs.push(probe(f,n+k,xs,fb));
     Promise.all(jobs).then(function(r){r=r.filter(Boolean);
@@ -199,7 +201,22 @@ document.addEventListener('DOMContentLoaded',function(){
   // contact page
   var cc=$('contact-cards');
   if(cc){cc.innerHTML='<a class="card-l" href="'+FB+'" target="_blank" rel="noopener"><span class="soc fb">'+IC.fb+'</span>Facebook<small>zeyadmohamed17</small></a><a class="card-l" href="'+IG+'" target="_blank" rel="noopener"><span class="soc ig">'+IC.ig+'</span>Instagram<small>@zeyaddesigner01</small></a><a class="card-l" data-wa href="#" target="_blank" rel="noopener"><span class="soc wa">'+IC.wa+'</span>WhatsApp<small dir="ltr">01151873788</small></a>';
-    var cf=$('cf');cf.onsubmit=function(e){e.preventDefault();var t=(lang==='ar'?'الاسم: ':'Name: ')+cf.elements.nm.value+'\n'+cf.elements.msg.value;window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(t),'_blank')}}
+    }
+
+
+  // forms (contact page + home booking section): name, contact, who, service, message -> WhatsApp
+  function setupForm(cf){
+    var ml=cf.elements.msg.closest('label');
+    function fld(h){var l=document.createElement('label');l.innerHTML=h;cf.insertBefore(l,ml)}
+    fld('<span data-i18n="f_contact"></span><input name="ct">');
+    fld('<span data-i18n="f_who"></span><select name="who"><option data-i18n="who1"></option><option data-i18n="who2"></option><option data-i18n="who3"></option><option data-i18n="who4"></option></select>');
+    fld('<span data-i18n="f_service"></span><select name="sv">'+['n_educational','n_sports','n_cars','n_others','n_posters','n_thumbnails'].map(function(k){return '<option data-i18n="'+k+'"></option>'}).join('')+'</select>');
+    cf.onsubmit=function(e){e.preventDefault();var d=T[lang],f=cf.elements,pick=function(n){var o=f[n].options[f[n].selectedIndex];return o?o.textContent:''};
+      var t=[(lang==='ar'?'الاسم: ':'Name: ')+f.nm.value];
+      if(f.ct.value.trim())t.push(d.f_contact+': '+f.ct.value.trim());
+      t.push(d.f_who+': '+pick('who'));t.push(d.f_service+': '+pick('sv'));t.push('');t.push(f.msg.value);
+      window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(t.join('\n')),'_blank')}}
+  ['cf','bk'].forEach(function(id){var f=$(id);if(f)setupForm(f)});
 
   // two featured strips: every image in the folder, newest first. Identical copies make the loop seamless
   var S=window.STRIPS;
@@ -216,7 +233,8 @@ document.addEventListener('DOMContentLoaded',function(){
   // lightbox + gallery (supports 100+ images, loaded 24 at a time)
   function lbInit(){
     var lb=$('lb'),lbI=lb.querySelector('img'),ci=0,gr=null,sx0=0;
-    function show(i){var t=gr.querySelectorAll('.tile img');if(!t.length)return;ci=(i+t.length)%t.length;lbI.src=t[ci].dataset.full||t[ci].src}
+    var cn=lb.querySelector('.lb-c');if(!cn){cn=document.createElement('span');cn.className='lb-c';lb.appendChild(cn)}
+    function show(i){var t=gr.querySelectorAll('.tile img');if(!t.length)return;ci=(i+t.length)%t.length;lbI.style.animation='none';void lbI.offsetWidth;lbI.style.animation='';lbI.src=t[ci].dataset.full||t[ci].src;cn.textContent=(ci+1)+' / '+t.length}
     lb.querySelectorAll('.lb-b').forEach(function(b){b.onclick=function(){var d=+b.dataset.d;d?show(ci+d):lb.close()}});
     lb.onclick=function(e){if(e.target===lb)lb.close()};
     lb.onkeydown=function(e){if(e.key==='ArrowRight')show(ci+1);if(e.key==='ArrowLeft')show(ci-1)};
@@ -336,15 +354,61 @@ document.addEventListener('DOMContentLoaded',function(){
 
   function labels(){var d=T[lang],dk=document.documentElement.dataset.theme==='dark';
     $('theme-btn').textContent=dk?d.light:d.dark;$('lang-btn').textContent=lang==='en'?'العربية':'English';$('lang-btn').setAttribute('aria-label',lang==='en'?'العربية':'English')}
+  // ===== touches: progress bar, back to top, header shadow, cursor glow =====
+  var pb=document.createElement('div');pb.className='progress';document.body.appendChild(pb);
+  var tp=document.createElement('button');tp.type='button';tp.className='to-top';tp.innerHTML='&#8593;';document.body.appendChild(tp);
+  tp.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+  var hd=$('site-header'),stk=0;
+  function onScroll(){stk=0;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,y/h):0).toFixed(4)+')';hd.classList.toggle('scrolled',y>10);tp.classList.toggle('show',y>700)}
+  addEventListener('scroll',function(){if(!stk)stk=requestAnimationFrame(onScroll)},{passive:true});onScroll();
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var gl=document.createElement('div');gl.className='glow';document.body.appendChild(gl);var gx=0,gy=0,gk=0;
+    addEventListener('pointermove',function(e){gx=e.clientX;gy=e.clientY;gl.classList.add('on');if(!gk)gk=requestAnimationFrame(function(){gk=0;gl.style.transform='translate3d('+gx+'px,'+gy+'px,0)'})},{passive:true});
+    document.documentElement.addEventListener('mouseleave',function(){gl.classList.remove('on')})}
+
+  var tkw,hero=document.querySelector('.hero');
+  // floating WhatsApp icon (one side) - the back-to-top button is on the other side
+  var wf=document.createElement('a');wf.className='wa-float';wf.href='#';wf.target='_blank';wf.rel='noopener';wf.setAttribute('data-wa','');wf.setAttribute('aria-label','WhatsApp');wf.innerHTML=IC.wa;document.body.appendChild(wf);
+  // numbers count up when they come into view
+  var cnt=document.querySelectorAll('.stat b[data-a]');
+  if(cnt.length){
+    var cio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;cio.unobserve(en.target);
+      var b=en.target,to=+ABOUT[b.dataset.a]||0,sf=b.dataset.suf||'',t0=performance.now(),fm=function(v){return Math.round(v).toLocaleString('en')+sf};
+      if(matchMedia('(prefers-reduced-motion:reduce)').matches){b.textContent=fm(to);return}
+      (function step(t){var p=Math.min(1,(t-t0)/1300);b.textContent=fm(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0)})},{threshold:.5});
+    cnt.forEach(function(b){cio.observe(b)})}
+  // about photo: images/about.jpg (or png / webp / jpeg) - replace it with your photo, same name
+  var ai=$('about-img');
+  if(ai){var AX=['about.jpg','about.png','about.webp','about.jpeg','about.JPG','about.PNG'],ak=0;ai.onerror=function(){ak++;if(ak<AX.length)ai.src='images/'+AX[ak];else ai.parentNode.classList.add('empty')};ai.src='images/'+AX[0]}
+  // soft parallax on the home hero (mouse only)
+  if(hero&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var pk=0;hero.addEventListener('pointermove',function(e){if(pk)return;var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      pk=requestAnimationFrame(function(){pk=0;hero.style.setProperty('--px',x.toFixed(3));hero.style.setProperty('--py',y.toFixed(3))})},{passive:true});
+    hero.addEventListener('pointerleave',function(){hero.style.setProperty('--px',0);hero.style.setProperty('--py',0)})}
+
+  // ===== home: status pill, words ticker, live numbers =====
+  tkw=null;
+  if(page==='home'&&hero){
+    var pill=document.createElement('div');pill.className='pill';pill.innerHTML='<i></i><span data-i18n="avail"></span>';
+    var h1=hero.querySelector('h1');h1.parentNode.insertBefore(pill,h1);
+    tkw=document.createElement('div');tkw.className='ticker';tkw.setAttribute('aria-hidden','true');tkw.innerHTML='<div class="tk-track"></div>';
+    hero.insertAdjacentElement('afterend',tkw);
+  }
+  function fillTicker(){if(!tkw)return;var w=['n_educational','n_sports','n_cars','n_others','n_posters','n_thumbnails'].map(function(k){return T[lang][k]}),u='',i;
+    for(i=0;i<w.length;i++)u+='<span class="'+(i%2?'o':'f')+'">'+w[i]+'</span><b>&#10022;</b>';
+    tkw.firstChild.innerHTML=u+u+u+u}
+
   window.applyLang=applyLang;
   function applyLang(){
     var d=T[lang],r=document.documentElement;r.lang=lang;r.dir=lang==='ar'?'rtl':'ltr';
-    document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=(d[e.dataset.i18n]||'').replace('{y}',new Date().getFullYear())});
+    document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=(d[e.dataset.i18n]||'').replace('{y}',new Date().getFullYear()).replace('{yrs}',ABOUT.years).replace('{cl}',ABOUT.clients+'+').replace('{ds}',ABOUT.designs+'+')});
     document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset[lang]});
     document.querySelectorAll('[data-split]').forEach(split);
     document.querySelectorAll('[data-wa]').forEach(function(a){a.href=waLink()});
     document.title=d['n_'+page]+' | '+d.brand;document.querySelector('.bar img').alt=d.brand;
     if(rot)rot.textContent=ROT[lang][ri];
+    fillTicker();var tpb=document.querySelector('.to-top');if(tpb)tpb.setAttribute('aria-label',d.top);
+    document.querySelectorAll('.stat b[data-n]').forEach(function(b){if(+b.dataset.n&&b.dataset.done)b.textContent=(+b.dataset.n).toLocaleString(lang==='ar'?'ar-EG':'en')});
     labels()}
   applyLang();
   // wave dividers slide a little as you scroll (only the waves on screen are updated)
@@ -355,7 +419,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var tk=0;addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){var v=(scrollY*.35).toFixed(1);wvis.forEach(function(w){w.style.setProperty('--sx',v)});tk=0})},{passive:true})}
   // infinite animations pause while they are off screen
   var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('ps',!e.isIntersecting)})});
-  document.querySelectorAll('.marquee,.wa-btn,.hero img,.hero .btn').forEach(function(e){po.observe(e)});
+  document.querySelectorAll('.marquee,.ticker,.wa-btn,.hero,.hero img,.hero .btn').forEach(function(e){po.observe(e)});
 
   // reveal on scroll
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
