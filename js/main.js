@@ -70,16 +70,18 @@ var CLIENTS={
  sports:[
   {f:'Abdelrahman Supplements',en:'Abdelrahman Supplements',ar:'عبد الرحمن سابلمنت'},
   {f:'Eagle Supplements',en:'Eagle Supplements',ar:'إيجيل سابلمنت'},
+  {f:'El Captin Supplements',en:'El Captin Supplements',ar:'الكابتن سابلمنت'},
   
 
  ],
  cars:[
-  {f:'client1',en:'Client 1',ar:'العميل 1'},
+  {f:'Hummer Auto Protection',en:'Hummer Auto Protection',ar:'هامر بروتيكشن'},
   
  ],
  others:[
-   {f:'client1',en:'Client 1',ar:'العميل 1'}
-  ]
+   {f:'Zaxel Aluminum',en:'Zaxel Aluminum',ar:'زاكسيل الومنيوم'},
+  
+ ]
 };
 function CF(k){return CLIENTS[k]?CLIENTS[k].map(function(c){return k+'/'+c.f}):0}
 // ===== settings =====
