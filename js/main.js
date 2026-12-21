@@ -49,8 +49,8 @@ i_cars:"تصاميم سوشيال ميديا لعلامات السيارات و�
 t_educational:"المجال التعليمي",t_sports:"المجال الرياضي",t_cars:"مجال السيارات",t_thumbnails:"صور مصغرة",t_others:"مجالات أخرى",t_football:"كرة القدم",t_car:"السيارات",t_other:"أخرى",more:"عرض المزيد",show_more:"شوف أكتر",show_less:"إخفاء",none:"الصور قريبًا.",
 p_contact:"أخبرني عن مشروعك وسأرد عليك في أقرب وقت.",f_name:"اسمك",f_msg:"رسالتك",f_send:"إرسال عبر واتساب",h_find:"تابعني وتواصل معي",
 wa_cta:"للتواصل معنا",rights:"\u00a9 {y} زياد. جميع الحقوق محفوظة.",foot_tag:"تصميم جرافيك للسوشيال ميديا"}};
-Object.assign(T.en,{ab_h:"Experience that speaks",ab_p:"I'm Zeyad, a social media graphic designer. In {yrs} years I worked with around {cl} clients and made over {ds} designs across many different fields.",ab_yrs:"Years of experience",ab_cl:"Clients",ab_ds:"Designs",ab_cta:"Book a design",bk_h:"Book your design",bk_p:"Tell me about your idea, the field and what you need. I'll reply on WhatsApp and we start.",bk_msg:"Design details",bk_s1:"Fast replies",bk_s2:"Clear process",bk_s3:"Ready to publish",avail:"Available for new projects",st_designs:"Designs",st_clients:"Clients",st_cats:"Categories",top:"Back to top",f_contact:"WhatsApp number or email",f_who:"Who are you?",who1:"Teacher / platform",who2:"Designer",who3:"Company / brand",who4:"Other",f_service:"Service needed"});
-Object.assign(T.ar,{ab_h:"خبرة بتتكلم",ab_p:"أنا زياد، مصمم جرافيك متخصص في السوشيال ميديا. في {yrs} سنين اشتغلت مع حوالي {cl} عميل وعملت أكتر من {ds} تصميم في مجالات مختلفة.",ab_yrs:"سنين خبرة",ab_cl:"عميل",ab_ds:"تصميم",ab_cta:"احجز تصميم",bk_h:"احجز تصميمك",bk_p:"قولي على فكرتك والمجال واللي محتاجه، وهرد عليك على واتساب ونبدأ.",bk_msg:"تفاصيل التصميم",bk_s1:"رد سريع",bk_s2:"خطوات واضحة",bk_s3:"جاهز للنشر",avail:"متاح لمشاريع جديدة",st_designs:"تصميم",st_clients:"عميل",st_cats:"قسم",top:"للأعلى",f_contact:"رقم الواتساب أو الإيميل",f_who:"أنت مين؟",who1:"مدرس / منصة",who2:"مصمم",who3:"شركة / براند",who4:"أخرى",f_service:"الخدمة المطلوبة"});
+Object.assign(T.en,{lg_h:"Brands I've worked with",lg_p:"A few of the clients who trusted me with their designs.",hw_h:"How it works",hw_p:"A simple process from the first message to the final files.",hw1_t:"Tell me your idea",hw1_p:"Send the details, your logo and any references.",hw2_t:"First draft",hw2_p:"I design the first version for you to review.",hw3_t:"Edits",hw3_p:"We adjust it together until it's exactly what you need.",hw4_t:"Delivery",hw4_p:"You get the final files, ready to publish.",fq_h:"Quick answers",fq1_q:"How long does a design take?",fq1_a:"Usually from one to three days, depending on the type and the number of designs. I confirm the time with you before we start.",fq2_q:"Can I ask for edits?",fq2_a:"Yes. We keep adjusting the design until it matches your idea.",fq3_q:"What do you need from me to start?",fq3_a:"Your idea, the text, your logo and any references you like. Send them through the booking form or on WhatsApp.",cp:"Link copied",sh:"Share",ab_h:"Experience that speaks",ab_p:"I'm Zeyad, a social media graphic designer. In {yrs} years I worked with around {cl} clients and made over {ds} designs across many different fields.",ab_yrs:"Years of experience",ab_cl:"Clients",ab_ds:"Designs",ab_cta:"Book a design",bk_h:"Book your design",bk_p:"Tell me about your idea, the field and what you need. I'll reply on WhatsApp and we start.",bk_msg:"Design details",bk_s1:"Fast replies",bk_s2:"Clear process",bk_s3:"Ready to publish",avail:"Available for new projects",st_designs:"Designs",st_clients:"Clients",st_cats:"Categories",top:"Back to top",f_contact:"WhatsApp number or email",f_who:"Who are you?",who1:"Teacher / platform",who2:"Designer",who3:"Company / brand",who4:"Other",f_service:"Service needed"});
+Object.assign(T.ar,{lg_h:"براندات اشتغلت معاها",lg_p:"شوية من العملاء اللي وثقوا فيا وسلّموني تصميماتهم.",hw_h:"الشغل بيمشي ازاي",hw_p:"خطوات بسيطة من أول رسالة لحد الملفات النهائية.",hw1_t:"قولي فكرتك",hw1_p:"ابعتلي التفاصيل واللوجو وأي مراجع عندك.",hw2_t:"أول مسودة",hw2_p:"بصمم لك النسخة الأولى وتشوفها.",hw3_t:"التعديلات",hw3_p:"بنظبطها سوا لحد ما تطلع زي ما انت عايز.",hw4_t:"التسليم",hw4_p:"بتستلم الملفات النهائية جاهزة للنشر.",fq_h:"أسئلة سريعة",fq1_q:"التصميم بياخد وقت قد إيه؟",fq1_a:"غالبًا من يوم لـ3 أيام حسب نوع التصميم وعدده، وبأكدلك المدة قبل ما نبدأ.",fq2_q:"ينفع أطلب تعديلات؟",fq2_a:"أكيد. بنعدّل على التصميم لحد ما يطابق فكرتك.",fq3_q:"محتاج مني إيه عشان نبدأ؟",fq3_a:"فكرتك والنصوص واللوجو وأي مراجع عجباك، وابعتهم من فورم الحجز أو على واتساب.",cp:"تم نسخ اللينك",sh:"مشاركة",ab_h:"خبرة بتتكلم",ab_p:"أنا زياد، مصمم جرافيك متخصص في السوشيال ميديا. في {yrs} سنين اشتغلت مع حوالي {cl} عميل وعملت أكتر من {ds} تصميم في مجالات مختلفة.",ab_yrs:"سنين خبرة",ab_cl:"عميل",ab_ds:"تصميم",ab_cta:"احجز تصميم",bk_h:"احجز تصميمك",bk_p:"قولي على فكرتك والمجال واللي محتاجه، وهرد عليك على واتساب ونبدأ.",bk_msg:"تفاصيل التصميم",bk_s1:"رد سريع",bk_s2:"خطوات واضحة",bk_s3:"جاهز للنشر",avail:"متاح لمشاريع جديدة",st_designs:"تصميم",st_clients:"عميل",st_cats:"قسم",top:"للأعلى",f_contact:"رقم الواتساب أو الإيميل",f_who:"أنت مين؟",who1:"مدرس / منصة",who2:"مصمم",who3:"شركة / براند",who4:"أخرى",f_service:"الخدمة المطلوبة"});
 var ROT={en:["Social media designs","Posters","Thumbnails"],ar:["تصميمات سوشيال ميديا","بوسترات","صور مصغرة"]};
 var WAT={en:"Hello Zeyad, I'd like to talk about a design project.",ar:"مرحبًا زياد، أودّ التحدث معك بخصوص مشروع تصميم."};
 // ABOUT: the numbers shown in the About section on the home page (edit them here; the texts use them too)
@@ -70,24 +70,32 @@ var CLIENTS={
  sports:[
   {f:'Abdelrahman Supplements',en:'Abdelrahman Supplements',ar:'عبد الرحمن سابلمنت'},
   {f:'Eagle Supplements',en:'Eagle Supplements',ar:'إيجيل سابلمنت'},
-  {f:'El Captin Supplements',en:'El Captin Supplements',ar:'الكابتن سابلمنت'},
   
 
  ],
  cars:[
-  {f:'Hummer Auto Protection',en:'Hummer Auto Protection',ar:'هامر بروتيكشن'},
+  {f:'client1',en:'Client 1',ar:'العميل 1'},
   
  ],
  others:[
-   {f:'Zaxel Aluminum',en:'Zaxel Aluminum',ar:'زاكسيل الومنيوم'},
-  
- ]
+   {f:'client1',en:'Client 1',ar:'العميل 1'}
+  ]
 };
 function CF(k){return CLIENTS[k]?CLIENTS[k].map(function(c){return k+'/'+c.f}):0}
 // ===== settings =====
 var THUMBS=true;      // true = grids/strips load a smaller copy (about half size); the full original opens when you click. false = always originals
 var THUMB_W=600;      // width (px) of that smaller copy
 var GH_REPO='';       // only if the site uses a custom domain, e.g. 'zeyaddesigner/portfolio'. On github.io it is detected automatically.
+// settings come from js/config.js (edit that file, not this one)
+var SITE=window.SITE||{};
+if(SITE.clients)CLIENTS=SITE.clients;
+if(SITE.about)ABOUT=SITE.about;
+if(SITE.whatsapp)NUM=SITE.whatsapp;
+if(SITE.facebook)FB=SITE.facebook;
+if(SITE.instagram)IG=SITE.instagram;
+if(typeof SITE.thumbs==='boolean')THUMBS=SITE.thumbs;
+if(SITE.repo)GH_REPO=SITE.repo;
+function track(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:n,event:true})}catch(e){}}
 // ====================
 var DX=['jpg','png','jpeg','webp'],DU=['JPG','PNG','JPEG','WEBP'],DC={},EX='';
 var FILE=location.protocol==='file:',LOCAL=FILE||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
@@ -173,7 +181,7 @@ function loadLogo(im,fo,ok,fail){
     im.src=src(fo,L[0])})}
 function srcP(p){var i=p.lastIndexOf('/');return src(p.slice(0,i),p.slice(i+1))}
 function th(u){if(!THUMBS||LOCAL)return u;return'https://wsrv.nl/?url='+encodeURIComponent(new URL(u,location.href).href)+'&w='+THUMB_W+'&we=1&output=webp&q=78'}
-function setThumb(im,u){var bad=im.onerror,t=th(u);im.dataset.full=u;if(t===u){im.src=u;return}var tried=0;im.onerror=function(){if(!tried){tried=1;im.src=u}else if(bad)bad.call(im)};im.src=t}
+function setThumb(im,u){im.addEventListener('load',function(){im.classList.add('ld')});var bad=im.onerror,t=th(u);im.dataset.full=u;if(t===u){im.src=u;return}var tried=0;im.onerror=function(){if(!tried){tried=1;im.src=u}else if(bad)bad.call(im)};im.src=t}
 function src(f,n){f=RM[f]||f;var v=VM[f+'/'+n];return'images/'+f.split('/').map(encodeURIComponent).join('/')+'/'+encodeURIComponent(n)+(v?'?v='+v:'')}
 function nm(n){return n.replace(/\.[^.]+$/,'')}
 function waLink(){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(WAT[lang])}
@@ -217,7 +225,7 @@ document.addEventListener('DOMContentLoaded',function(){
       var t=[(lang==='ar'?'الاسم: ':'Name: ')+f.nm.value];
       if(f.ct.value.trim())t.push(d.f_contact+': '+f.ct.value.trim());
       t.push(d.f_who+': '+pick('who'));t.push(d.f_service+': '+pick('sv'));t.push('');t.push(f.msg.value);
-      window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(t.join('\n')),'_blank')}}
+      track('booking-sent');window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(t.join('\n')),'_blank')}}
   ['cf','bk'].forEach(function(id){var f=$(id);if(f)setupForm(f)});
 
   // two featured strips: every image in the folder, newest first. Identical copies make the loop seamless
@@ -236,11 +244,21 @@ document.addEventListener('DOMContentLoaded',function(){
   function lbInit(){
     var lb=$('lb'),lbI=lb.querySelector('img'),ci=0,gr=null,sx0=0;
     var cn=lb.querySelector('.lb-c');if(!cn){cn=document.createElement('span');cn.className='lb-c';lb.appendChild(cn)}
-    function show(i){var t=gr.querySelectorAll('.tile img');if(!t.length)return;ci=(i+t.length)%t.length;lbI.style.animation='none';void lbI.offsetWidth;lbI.style.animation='';lbI.src=t[ci].dataset.full||t[ci].src;cn.textContent=(ci+1)+' / '+t.length}
+    function show(i){var t=gr.querySelectorAll('.tile img');if(!t.length)return;ci=(i+t.length)%t.length;lbI.classList.remove('z');lbI.style.animation='none';void lbI.offsetWidth;lbI.style.animation='';lbI.src=t[ci].dataset.full||t[ci].src;cn.textContent=(ci+1)+' / '+t.length}
     lb.querySelectorAll('.lb-b').forEach(function(b){b.onclick=function(){var d=+b.dataset.d;d?show(ci+d):lb.close()}});
+    var sb=document.createElement('button');sb.type='button';sb.className='lb-b lb-s';sb.setAttribute('aria-label','Share');
+    sb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';lb.appendChild(sb);
+    function toast(t){var e=document.createElement('span');e.className='lb-t';e.textContent=t;lb.appendChild(e);setTimeout(function(){e.remove()},1700)}
+    sb.onclick=function(e){e.stopPropagation();var u=new URL(lbI.src,location.href).href;
+      if(navigator.share){navigator.share({url:u,title:document.title}).catch(function(){})}
+      else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast(T[lang].cp)})}};
+    var zb=null;
+    lbI.onclick=function(e){var z=lbI.classList.contains('z');if(z){lbI.classList.remove('z');return}
+      zb=lbI.getBoundingClientRect();lbI.style.transformOrigin=((e.clientX-zb.left)/zb.width*100)+'% '+((e.clientY-zb.top)/zb.height*100)+'%';lbI.classList.add('z')};
+    lbI.onmousemove=function(e){if(!zb||!lbI.classList.contains('z'))return;lbI.style.transformOrigin=Math.max(0,Math.min(100,(e.clientX-zb.left)/zb.width*100))+'% '+Math.max(0,Math.min(100,(e.clientY-zb.top)/zb.height*100))+'%'};
     lb.onclick=function(e){if(e.target===lb)lb.close()};
     lb.onkeydown=function(e){if(e.key==='ArrowRight')show(ci+1);if(e.key==='ArrowLeft')show(ci-1)};
-    lb.ontouchstart=function(e){sx0=e.changedTouches[0].clientX};lb.ontouchend=function(e){var d=e.changedTouches[0].clientX-sx0;if(Math.abs(d)>50)show(ci+(d<0?1:-1))};
+    lb.ontouchstart=function(e){sx0=e.changedTouches[0].clientX};lb.ontouchend=function(e){var d=e.changedTouches[0].clientX-sx0;if(Math.abs(d)>50&&!lbI.classList.contains('z'))show(ci+(d<0?1:-1))};
     return function(grid,b){gr=grid;show(Array.prototype.indexOf.call(grid.querySelectorAll('.tile'),b));lb.showModal()}}
   // last row: stretch it to the full width (like the rows above) unless it would have to grow too much
   var st=document.createElement('style');st.textContent='.grid.fit::after{display:none}';document.head.appendChild(st);
@@ -360,9 +378,12 @@ document.addEventListener('DOMContentLoaded',function(){
   var pb=document.createElement('div');pb.className='progress';document.body.appendChild(pb);
   var tp=document.createElement('button');tp.type='button';tp.className='to-top';tp.innerHTML='&#8593;';document.body.appendChild(tp);
   tp.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+  var cf2=null,bkIn=false;
+  if(page!=='contact'){cf2=document.createElement('a');cf2.className='cta-fix';cf2.href=(page==='home'?'':'index.html')+'#book';cf2.setAttribute('data-i18n','ab_cta');document.body.appendChild(cf2)}
   var hd=$('site-header'),stk=0;
-  function onScroll(){stk=0;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,y/h):0).toFixed(4)+')';hd.classList.toggle('scrolled',y>10);tp.classList.toggle('show',y>700)}
+  function onScroll(){stk=0;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,y/h):0).toFixed(4)+')';hd.classList.toggle('scrolled',y>10);tp.classList.toggle('show',y>700);if(cf2)cf2.classList.toggle('show',y>420&&!bkIn)}
   addEventListener('scroll',function(){if(!stk)stk=requestAnimationFrame(onScroll)},{passive:true});onScroll();
+  var bkEl=$('book');if(bkEl&&cf2)new IntersectionObserver(function(es){bkIn=es[0].isIntersecting;onScroll()}).observe(bkEl);
   if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
     var gl=document.createElement('div');gl.className='glow';document.body.appendChild(gl);var gx=0,gy=0,gk=0;
     addEventListener('pointermove',function(e){gx=e.clientX;gy=e.clientY;gl.classList.add('on');if(!gk)gk=requestAnimationFrame(function(){gk=0;gl.style.transform='translate3d('+gx+'px,'+gy+'px,0)'})},{passive:true});
@@ -387,6 +408,27 @@ document.addEventListener('DOMContentLoaded',function(){
     var pk=0;hero.addEventListener('pointermove',function(e){if(pk)return;var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
       pk=requestAnimationFrame(function(){pk=0;hero.style.setProperty('--px',x.toFixed(3));hero.style.setProperty('--py',y.toFixed(3))})},{passive:true});
     hero.addEventListener('pointerleave',function(){hero.style.setProperty('--px',0);hero.style.setProperty('--py',0)})}
+
+  // clients wall: logos of every client that has a logo file
+  var LG=$('logos');
+  if(LG){
+    var lgt=LG.querySelector('.lg-track'),lgItems=[],lgPend=0;
+    var lgFin=function(){if(--lgPend>0)return;
+      if(!lgItems.length)return;
+      LG.hidden=false;
+      var per=lgItems.length*112,reps=Math.max(1,Math.ceil(innerWidth/per));
+      lgItems.forEach(function(it){lgt.appendChild(it)});
+      if(per<innerWidth*.9){LG.classList.add('static');return}
+      for(var r=1;r<reps*2;r++)lgItems.forEach(function(it){var c=it.cloneNode(true);c.setAttribute('aria-hidden','true');lgt.appendChild(c)})};
+    Object.keys(CLIENTS).forEach(function(k){CLIENTS[k].forEach(function(c){
+      lgPend++;var it=document.createElement('span'),im=new Image();it.className='lg-i';it.title=c[lang]||c.en;im.alt=c.en;im.decoding='async';it.appendChild(im);
+      loadLogo(im,k+'/'+c.f,function(){lgItems.push(it);lgFin()},function(){lgFin()})})});
+    if(!lgPend)LG.hidden=true}
+  // service worker (installable app + faster repeat visits). Not on your own computer, so testing stays simple
+  if('serviceWorker' in navigator&&location.protocol==='https:'&&!LOCAL)navigator.serviceWorker.register('sw.js').catch(function(){});
+  // visitor statistics (free, no cookies): GoatCounter. Set goatcounter in js/config.js
+  if(SITE.goatcounter&&!LOCAL){var gs=document.createElement('script');gs.async=true;gs.dataset.goatcounter='https://'+SITE.goatcounter+'.goatcounter.com/count';gs.src='https://gc.zgo.at/count.js';document.head.appendChild(gs)}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wa]');if(a)track('whatsapp-click')});
 
   // ===== home: status pill, words ticker, live numbers =====
   tkw=null;
@@ -421,7 +463,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var tk=0;addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){var v=(scrollY*.35).toFixed(1);wvis.forEach(function(w){w.style.setProperty('--sx',v)});tk=0})},{passive:true})}
   // infinite animations pause while they are off screen
   var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('ps',!e.isIntersecting)})});
-  document.querySelectorAll('.marquee,.ticker,.wa-btn,.hero,.hero img,.hero .btn').forEach(function(e){po.observe(e)});
+  document.querySelectorAll('.marquee,.ticker,.lg-marq,.wa-btn,.hero,.hero img,.hero .btn').forEach(function(e){po.observe(e)});
 
   // reveal on scroll
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
