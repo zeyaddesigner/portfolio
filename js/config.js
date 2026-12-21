@@ -10,13 +10,15 @@ window.SITE={
       {f:'Abdelrahman Supplements',en:'Abdelrahman Supplements',ar:'عبد الرحمن سابلمنت'},
       {f:'Eagle Supplements',en:'Eagle Supplements',ar:'إيجيل سابلمنت'}
     ],
-    cars:[
-      {f:'client1',en:'Client 1',ar:'العميل 1'}
-    ],
-    others:[
-      {f:'client1',en:'Client 1',ar:'العميل 1'}
-    ]
-  },
+ cars:[
+  {f:'Hummer Auto Protection',en:'Hummer Auto Protection',ar:'هامر بروتيكشن'},
+  
+ ],
+ others:[
+   {f:'Zaxel Aluminum',en:'Zaxel Aluminum',ar:'زاكسيل الومنيوم'},
+  
+ ]
+};
 
   // Numbers in the "Experience" section
   about:{years:3,clients:55,designs:600},
