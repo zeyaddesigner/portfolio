@@ -4,11 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zeyad - Graphic Designer</title>
-<meta name="description" content="Zeyad is a graphic designer specializing in social media design.">
 <link rel="icon" href="images/favicon.png">
+<meta name="description" content="Zeyad is a social media graphic designer. Designs for sports, cars, education and many other fields. Book your design on WhatsApp.">
+<link rel="canonical" href="https://zeyaddesigner.github.io/portfolio/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zeyad - Graphic Designer">
+<meta property="og:title" content="Zeyad - Graphic Designer"><meta property="og:description" content="Zeyad is a social media graphic designer. Designs for sports, cars, education and many other fields. Book your design on WhatsApp.">
+<meta property="og:url" content="https://zeyaddesigner.github.io/portfolio/"><meta property="og:image" content="https://zeyaddesigner.github.io/portfolio/images/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#007bf7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/icon-192.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Zeyad - Graphic Designer","url":"https://zeyaddesigner.github.io/portfolio/","image":"https://zeyaddesigner.github.io/portfolio/images/og.png","description":"Social media graphic designer for sports, cars, education and many other fields.","sameAs":["https://www.facebook.com/zeyadmohamed17","https://www.instagram.com/zeyaddesigner01/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Krona+One&family=Poppins:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Krona+One&family=Poppins:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
 <script src="js/main.js"></script>
 </head>
 <body data-page="home">
@@ -50,6 +60,13 @@ window.STRIPS=[{folder:"strip1",dir:"left"},{folder:"strip2",dir:"right"}];
 // Each block shows the 4 newest images of that section (images named (1).jpg, (2).jpg ...). Add a section here if you create a new one.
 window.PREVIEW=[{key:"educational",href:"educational.html"},{key:"sports",href:"sports.html"},{key:"cars",href:"cars.html"},{key:"others",href:"others.html"},{key:"posters",href:"posters.html",folders:["posters/football","posters/car","posters/other"]},{key:"thumbnails",href:"thumbnails.html"}];
 </script>
+<section class="logos sec-lazy" id="logos" hidden>
+  <div class="wrap">
+    <h2 data-i18n="lg_h" data-split></h2>
+    <p class="muted" data-i18n="lg_p" data-reveal></p>
+  </div>
+  <div class="lg-marq"><div class="lg-track"></div></div>
+</section>
 <div class="wave" style="--wt:var(--bg);--wc:var(--bg2)"></div>
 <section class="alt">
   <div class="wrap two">
@@ -79,7 +96,29 @@ window.PREVIEW=[{key:"educational",href:"educational.html"},{key:"sports",href:"
     </div>
   </div>
 </section>
+<section class="how sec-lazy" id="how">
+  <div class="wrap">
+    <h2 data-i18n="hw_h" data-split></h2>
+    <p class="muted" style="margin-top:14px" data-i18n="hw_p" data-reveal></p>
+    <ol class="hw">
+      <li data-reveal style="--i:0"><b data-i18n="hw1_t"></b><span data-i18n="hw1_p"></span></li>
+      <li data-reveal style="--i:1"><b data-i18n="hw2_t"></b><span data-i18n="hw2_p"></span></li>
+      <li data-reveal style="--i:2"><b data-i18n="hw3_t"></b><span data-i18n="hw3_p"></span></li>
+      <li data-reveal style="--i:3"><b data-i18n="hw4_t"></b><span data-i18n="hw4_p"></span></li>
+    </ol>
+  </div>
+</section>
 <div class="wave" style="--wt:var(--bg);--wc:var(--bg2)"></div>
+<section class="alt sec-lazy" id="faq">
+  <div class="wrap">
+    <h2 data-i18n="fq_h" data-split></h2>
+    <div class="faq">
+      <details data-reveal><summary data-i18n="fq1_q"></summary><p data-i18n="fq1_a"></p></details>
+      <details data-reveal style="--i:1"><summary data-i18n="fq2_q"></summary><p data-i18n="fq2_a"></p></details>
+      <details data-reveal style="--i:2"><summary data-i18n="fq3_q"></summary><p data-i18n="fq3_a"></p></details>
+    </div>
+  </div>
+</section>
 <section class="alt sec-lazy" id="book">
   <div class="wrap two">
     <div>
