@@ -51,6 +51,8 @@ p_contact:"أخبرني عن مشروعك وسأرد عليك في أقرب وق
 wa_cta:"للتواصل معنا",rights:"\u00a9 {y} زياد. جميع الحقوق محفوظة.",foot_tag:"تصميم جرافيك للسوشيال ميديا"}};
 Object.assign(T.en,{lg_h:"Brands I've worked with",lg_p:"A few of the clients who trusted me with their designs.",hw_h:"How it works",hw_p:"A simple process from the first message to the final files.",hw1_t:"Tell me your idea",hw1_p:"Send the details, your logo and any references.",hw2_t:"First draft",hw2_p:"I design the first version for you to review.",hw3_t:"Edits",hw3_p:"We adjust it together until it's exactly what you need.",hw4_t:"Delivery",hw4_p:"You get the final files, ready to publish.",fq_h:"Quick answers",fq1_q:"How long does a design take?",fq1_a:"Usually from one to three days, depending on the type and the number of designs. I confirm the time with you before we start.",fq2_q:"Can I ask for edits?",fq2_a:"Yes. We keep adjusting the design until it matches your idea.",fq3_q:"What do you need from me to start?",fq3_a:"Your idea, the text, your logo and any references you like. Send them through the booking form or on WhatsApp.",cp:"Link copied",sh:"Share",ab_h:"Experience that speaks",ab_p:"I'm Zeyad, a social media graphic designer. In {yrs} years I worked with around {cl} clients and made over {ds} designs across many different fields.",ab_yrs:"Years of experience",ab_cl:"Clients",ab_ds:"Designs",ab_cta:"Book a design",bk_h:"Book your design",bk_p:"Tell me about your idea, the field and what you need. I'll reply on WhatsApp and we start.",bk_msg:"Design details",bk_s1:"Fast replies",bk_s2:"Clear process",bk_s3:"Ready to publish",avail:"Available for new projects",st_designs:"Designs",st_clients:"Clients",st_cats:"Categories",top:"Back to top",f_contact:"WhatsApp number or email",f_who:"Who are you?",who1:"Teacher / platform",who2:"Designer",who3:"Company / brand",who4:"Other",f_service:"Service needed"});
 Object.assign(T.ar,{lg_h:"براندات اشتغلت معاها",lg_p:"شوية من العملاء اللي وثقوا فيا وسلّموني تصميماتهم.",hw_h:"الشغل بيمشي ازاي",hw_p:"خطوات بسيطة من أول رسالة لحد الملفات النهائية.",hw1_t:"قولي فكرتك",hw1_p:"ابعتلي التفاصيل واللوجو وأي مراجع عندك.",hw2_t:"أول مسودة",hw2_p:"بصمم لك النسخة الأولى وتشوفها.",hw3_t:"التعديلات",hw3_p:"بنظبطها سوا لحد ما تطلع زي ما انت عايز.",hw4_t:"التسليم",hw4_p:"بتستلم الملفات النهائية جاهزة للنشر.",fq_h:"أسئلة سريعة",fq1_q:"التصميم بياخد وقت قد إيه؟",fq1_a:"غالبًا من يوم لـ3 أيام حسب نوع التصميم وعدده، وبأكدلك المدة قبل ما نبدأ.",fq2_q:"ينفع أطلب تعديلات؟",fq2_a:"أكيد. بنعدّل على التصميم لحد ما يطابق فكرتك.",fq3_q:"محتاج مني إيه عشان نبدأ؟",fq3_a:"فكرتك والنصوص واللوجو وأي مراجع عجباك، وابعتهم من فورم الحجز أو على واتساب.",cp:"تم نسخ اللينك",sh:"مشاركة",ab_h:"خبرة بتتكلم",ab_p:"أنا زياد، مصمم جرافيك متخصص في السوشيال ميديا. في {yrs} سنين اشتغلت مع حوالي {cl} عميل وعملت أكتر من {ds} تصميم في مجالات مختلفة.",ab_yrs:"سنين خبرة",ab_cl:"عميل",ab_ds:"تصميم",ab_cta:"احجز تصميم",bk_h:"احجز تصميمك",bk_p:"قولي على فكرتك والمجال واللي محتاجه، وهرد عليك على واتساب ونبدأ.",bk_msg:"تفاصيل التصميم",bk_s1:"رد سريع",bk_s2:"خطوات واضحة",bk_s3:"جاهز للنشر",avail:"متاح لمشاريع جديدة",st_designs:"تصميم",st_clients:"عميل",st_cats:"قسم",top:"للأعلى",f_contact:"رقم الواتساب أو الإيميل",f_who:"أنت مين؟",who1:"مدرس / منصة",who2:"مصمم",who3:"شركة / براند",who4:"أخرى",f_service:"الخدمة المطلوبة"});
+Object.assign(T.en,{fr_h:"Fresh from every field",fr_p:"The newest design of each field, updated automatically when you upload."});
+Object.assign(T.ar,{fr_h:"جديد من كل مجال",fr_p:"أحدث تصميم من كل مجال، وبيتحدّث لوحده كل ما ترفع تصميم جديد."});
 var ROT={en:["Social media designs","Posters","Thumbnails"],ar:["تصميمات سوشيال ميديا","بوسترات","صور مصغرة"]};
 var WAT={en:"Hello Zeyad, I'd like to talk about a design project.",ar:"مرحبًا زياد، أودّ التحدث معك بخصوص مشروع تصميم."};
 // ABOUT: the numbers shown in the About section on the home page (edit them here; the texts use them too)
@@ -383,7 +385,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var cf2=null,bkIn=false;
   if(page!=='contact'){cf2=document.createElement('a');cf2.className='cta-fix';cf2.href=(page==='home'?'':'index.html')+'#book';cf2.setAttribute('data-i18n','ab_cta');document.body.appendChild(cf2)}
   var hd=$('site-header'),stk=0;
-  function onScroll(){stk=0;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,y/h):0).toFixed(4)+')';hd.classList.toggle('scrolled',y>10);tp.classList.toggle('show',y>700);if(cf2)cf2.classList.toggle('show',y>420&&!bkIn)}
+  function onScroll(){stk=0;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,y/h):0).toFixed(4)+')';hd.classList.toggle('scrolled',y>10);hd.classList.toggle('past',!hero||y>hero.offsetHeight-110);tp.classList.toggle('show',y>700);if(cf2)cf2.classList.toggle('show',y>420&&!bkIn)}
   addEventListener('scroll',function(){if(!stk)stk=requestAnimationFrame(onScroll)},{passive:true});onScroll();
   var bkEl=$('book');if(bkEl&&cf2)new IntersectionObserver(function(es){bkIn=es[0].isIntersecting;onScroll()}).observe(bkEl);
   if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
@@ -440,6 +442,41 @@ document.addEventListener('DOMContentLoaded',function(){
     tkw=document.createElement('div');tkw.className='ticker';tkw.setAttribute('aria-hidden','true');tkw.innerHTML='<div class="tk-track"></div>';
     hero.insertAdjacentElement('afterend',tkw);
   }
+  if(page==='home'&&hero){
+    var FLD=[['educational',['educational'],'educational.html','n_educational'],['sports',CF('sports')||[],'sports.html','n_sports'],['cars',CF('cars')||[],'cars.html','n_cars'],['others',CF('others')||[],'others.html','n_others'],['posters',['posters/football','posters/car','posters/other'],'posters.html','n_posters'],['thumbnails',['thumbnails'],'thumbnails.html','n_thumbnails']];
+    // the newest design of a field = the highest number found in any of its folders
+    var newestOf=function(fs){return Promise.all(fs.map(function(f){return find(f).then(function(L){return L.length?{f:f,n:L[0]}:null})})).then(function(r){r=r.filter(Boolean);if(!r.length)return null;r.sort(function(a,b){return numOf(b.n)-numOf(a.n)});return r[0]})};
+    // hero: floating cards (no logo here - the logo lives in the header and in the glowing section below)
+    var hs=document.createElement('div');hs.className='hs';hs.hidden=true;hero.querySelector('.wrap').appendChild(hs);
+    // glowing logo + orbiting designs, placed before the Experience section
+    var fr=document.createElement('section');fr.className='fresh';fr.id='fresh';fr.hidden=true;
+    fr.innerHTML='<h2 data-i18n="fr_h" data-split></h2><p data-i18n="fr_p"></p><div class="orb"><div class="ell e1"></div><div class="ell e2"></div><div class="fr-core"><img src="images/logo.png" alt="Zeyad"></div></div>';
+    var abEl=$('about');if(abEl)abEl.parentNode.insertBefore(fr,abEl);
+    var orb=fr.querySelector('.orb'),oIt=[],oOn=false,oW=0,oH=0,oT=0,oRaf=0,oHov=false,oLast=0;
+    var oSize=function(){var r=orb.getBoundingClientRect();oW=r.width;oH=r.height};
+    var oLay=function(){var n=oIt.length;oIt.forEach(function(o,i){var a=-Math.PI/2+i*2*Math.PI/n+oT,sn=Math.sin(a),dp=(sn+1)/2,sc=.8+.4*dp;
+      o.el.style.transform='translate3d('+(Math.cos(a)*oW*.4).toFixed(1)+'px,'+(sn*oH*.34).toFixed(1)+'px,0) translate(-50%,-50%) rotate('+o.rot+'deg) scale('+sc.toFixed(3)+')';
+      var z=3+Math.round(dp*8);if(z!==o.z){o.z=z;o.el.style.zIndex=z}})};
+    var oFrame=function(ts){oRaf=0;if(!oOn)return;if(oLast&&!oHov)oT+=(ts-oLast)*2*Math.PI/70000;oLast=ts;oLay();oRaf=requestAnimationFrame(oFrame)};
+    var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    new IntersectionObserver(function(es){oOn=es[0].isIntersecting;if(oOn&&!still&&!oRaf){oLast=0;oRaf=requestAnimationFrame(oFrame)}},{rootMargin:'120px'}).observe(orb);
+    orb.addEventListener('pointerenter',function(){oHov=true});orb.addEventListener('pointerleave',function(){oHov=false});
+    addEventListener('resize',function(){oSize();oLay()});
+    Promise.all(FLD.map(function(f){return newestOf(f[1])})).then(function(res){
+      var rots=[-7,5,-4,8,-6,4];
+      res.forEach(function(r,i){if(!r)return;
+        var a=document.createElement('a'),im=new Image(),cd=document.createElement('span'),ch=document.createElement('span');
+        a.className='fr-it';a.href=FLD[i][2];cd.className='fr-card';cd.appendChild(im);
+        ch.className='chip';ch.setAttribute('data-i18n',FLD[i][3]);ch.textContent=T[lang][FLD[i][3]];
+        a.appendChild(cd);a.appendChild(ch);orb.appendChild(a);oIt.push({el:a,rot:rots[i],z:0});
+        im.alt='';im.decoding='async';im.onload=function(){var q=im.naturalWidth/im.naturalHeight;cd.style.setProperty('--r',Math.max(.6,Math.min(1.8,q)).toFixed(3))};im.onerror=function(){};
+        setThumb(im,src(r.f,r.n))});
+      if(oIt.length){fr.hidden=false;oSize();oLay()}
+      // hero cards: sports, cars, educational, posters, other fields (the ones that have designs)
+      var pick=[1,2,0,4,3].filter(function(i){return res[i]}).slice(0,5);
+      pick.forEach(function(i,k){var d=document.createElement('a'),im=new Image();d.className='hc c'+(k+1);d.style.setProperty('--i',k);d.href=FLD[i][2];d.setAttribute('aria-label','');
+        im.alt='';im.decoding='async';d.appendChild(im);hs.appendChild(d);setThumb(im,src(res[i].f,res[i].n))});
+      if(pick.length)hs.hidden=false})}
   function fillTicker(){if(!tkw)return;var w=['n_educational','n_sports','n_cars','n_others','n_posters','n_thumbnails'].map(function(k){return T[lang][k]}),u='',i;
     for(i=0;i<w.length;i++)u+='<span class="'+(i%2?'o':'f')+'">'+w[i]+'</span><b>&#10022;</b>';
     tkw.firstChild.innerHTML=u+u+u+u}
